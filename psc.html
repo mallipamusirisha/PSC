@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .strength {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .weak {
+            color: red;
+        }
+
+        .medium {
+            color: orange;
+        }
+
+        .strong {
+            color: green;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Password Strength Checker</h1>
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <div id="result" class="strength"></div>
+
+        <ul>
+            <li>At least 8 characters</li>
+            <li>Contains uppercase letter</li>
+            <li>Contains lowercase letter</li>
+            <li>Contains number</li>
+            <li>Contains special character</li>
+        </ul>
+    </div>
+
+    <script>
+
+        const password = document.getElementById("password");
+        const result = document.getElementById("result");
+
+        password.addEventListener("input", () => {
+
+            const value = password.value;
+
+            let strength = 0;
+
+            if (value.length >= 8) {
+                strength++;
+            }
+
+            if (/[A-Z]/.test(value)) {
+                strength++;
+            }
+
+            if (/[a-z]/.test(value)) {
+                strength++;
+            }
+
+            if (/[0-9]/.test(value)) {
+                strength++;
+            }
+
+            if (/[^A-Za-z0-9]/.test(value)) {
+                strength++;
+            }
+
+            if (value.length === 0) {
+                result.textContent = "";
+            }
+            else if (strength <= 2) {
+                result.textContent = "Weak Password";
+                result.className = "strength weak";
+            }
+            else if (strength <= 4) {
+                result.textContent = "Medium Password";
+                result.className = "strength medium";
+            }
+            else {
+                result.textContent = "Strong Password";
+                result.className = "strength strong";
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
